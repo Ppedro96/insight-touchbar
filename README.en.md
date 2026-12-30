@@ -94,7 +94,7 @@ Tapping the limits opens new chat, screenshot, saved prompts and sessions. Promp
 ## Test
 
 ```bash
-./test.sh            # 69 cases, without touching the Touch Bar or the installed app
+./test.sh            # 71 cases, without touching the Touch Bar or the installed app
 ./test.sh --imagens  # redraws the images here, with made-up numbers
 ```
 

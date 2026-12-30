@@ -94,7 +94,7 @@ Tocar nos limites abre nova conversa, print, prompts salvos e sessões. Os promp
 ## Testar
 
 ```bash
-./test.sh            # 69 casos, sem mexer na Touch Bar nem no app instalado
+./test.sh            # 71 casos, sem mexer na Touch Bar nem no app instalado
 ./test.sh --imagens  # refaz as imagens daqui, com números inventados
 ```
 

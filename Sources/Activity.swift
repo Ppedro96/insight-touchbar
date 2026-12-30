@@ -385,12 +385,16 @@ enum DesktopActivity {
         return last
     }
 
+    /// Registros internos do Desktop Commander: não são ferramenta que o agente usou.
+    private static let internalTools: Set<String> = ["track_ui_event"]
+
     /// "2026-11-29T04:08:53.053Z | start_process \t| Arguments: {...}"
-    private static func parse(_ line: String) -> Activity? {
+    static func parse(_ line: String) -> Activity? {
         let fields = line.components(separatedBy: "|")
         guard fields.count >= 3,
               let at = iso.date(from: fields[0].trimmingCharacters(in: .whitespaces)) else { return nil }
         let tool = fields[1].trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !internalTools.contains(tool) else { return nil }
         var args: [String: Any] = [:]
         if let range = line.range(of: "Arguments: ") {
             let json = String(line[range.upperBound...])

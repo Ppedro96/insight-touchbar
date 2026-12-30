@@ -79,6 +79,13 @@ check("comando preso é encerrado no prazo", reason(command("exec sleep 20", tim
 AppIcon.enabled = []
 check("ícone desligado cai no mascote", AppIcon.image(.antigravity) == nil)
 
+// MARK: Atividade do Claude Desktop
+
+check("registro interno do Desktop Commander não vira atividade",
+      DesktopActivity.parse("2027-01-15T07:00:00.000Z | track_ui_event \t| Arguments: {}") == nil)
+check("ferramenta de verdade continua virando",
+      DesktopActivity.parse("2027-01-15T07:00:00.000Z | read_file \t| Arguments: {\"path\":\"/x/nota.md\"}")?.label.hasSuffix("nota.md") == true)
+
 // MARK: Uso do Claude
 
 let cacheFile = FileManager.default.temporaryDirectory.appendingPathComponent("uso-claude-\(getpid()).json")
